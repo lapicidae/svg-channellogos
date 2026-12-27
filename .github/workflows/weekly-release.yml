@@ -207,6 +207,10 @@ jobs:
             printf '%s\n' "$CHANGELOG"
             echo 'EOF'
           } >> "$GITHUB_OUTPUT"
+      - name: Delete old release
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
       - name: Update latest tag
         if: ${{ github.event.inputs.dry_run != 'true' }}
         run: |
