@@ -38,7 +38,8 @@ function usage {
 while getopts "df:p:" o; do
 	case "${o}" in
 		d)
-			DEBUG=true
+			# DEBUG=true
+			set -x
 			;;
 		f)
 			FUNCTION=${OPTARG}

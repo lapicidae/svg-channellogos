@@ -81,7 +81,7 @@ function linkpicons {
 		chname=$(basename "$FILE" .png)
 		local IFS=$'\n'
 		local -a picon=()
-		mapfile -t picon < <(grep -i "█$chname" "$slist" | sed 's/█/\'$'\t/g' | cut -f 1 | sed 's/$/.png/')
+		mapfile -t picon < <(grep -i "█$chname" "$slist" | sed $'s/█/\t/g' | cut -f 1 | sed 's/$/.png/')
 
 		for i in "${picon[@]}"; do
 			if [ -n "$i" ] && [ ! -L "$i" ]; then
@@ -100,7 +100,8 @@ function linkpicons {
 while getopts "dc:i:o:" p; do
 	case "${p}" in
 		d)
-			debug="true"
+			# debug="true"
+			set -x
 			;;
 		i)
 			LOGODIR=$(realpath "${OPTARG}")

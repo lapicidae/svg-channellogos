@@ -144,7 +144,7 @@ unlink_output_symlinks() {
 		cp "${target_file}" "${UNLINK_TMP}/${link_name}" 2>/dev/null || true
 	done < <(find "${OUTPUT_DIR}" -type l -print0)
 
-	if find "${UNLINK_TMP}" -mindepth 1 -print -quit | grep -q .; then
+	if [[ -n "$(find "${UNLINK_TMP}" -mindepth 1 -print -quit)" ]]; then
 		find "${UNLINK_TMP}" -mindepth 1 -maxdepth 1 -exec mv -t "${OUTPUT_DIR}/" {} + 2>/dev/null || true
 	fi
 }

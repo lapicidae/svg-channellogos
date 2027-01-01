@@ -33,8 +33,8 @@ prepare_assets() {
   rm -rf "${OUTPUT_DIR}"
   mkdir -p "${OUTPUT_DIR}"
 
-  cp -r "${LIGHT_DIR}" "${OUTPUT_DIR}/"
-  [[ -d "${DARK_DIR}" ]] && cp -r "${DARK_DIR}" "${OUTPUT_DIR}/"
+  cp -R "${LIGHT_DIR}" "${OUTPUT_DIR}/"
+  [[ -d "${DARK_DIR}" ]] && cp -R "${DARK_DIR}" "${OUTPUT_DIR}/"
   [[ -f "${REPO_LOGO}" ]] && cp "${REPO_LOGO}" "${OUTPUT_DIR}/"
 }
 
